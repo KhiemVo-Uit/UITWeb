@@ -1,0 +1,18 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Không hiển thị directory listing (Index of ...)
+    Options -Indexes
+
+    # ==========================================
+    # Cho phép truy cập file tĩnh (ảnh offline, v.v.)
+    # Nếu file/thư mục tồn tại thì KHÔNG rewrite sang /public
+    # => /images/products/... sẽ load đúng từ thư mục gốc.
+    # ==========================================
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    RewriteRule ^$ public/ [L]
+    RewriteRule (.*) public/$1 [L]
+</IfModule>
